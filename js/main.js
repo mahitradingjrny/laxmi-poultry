@@ -53,6 +53,22 @@
     return { open: false, text: T("closedNow") + " · " + next };
   }
 
+  // Order form note for a day the shop is closed all day: orders can still be
+  // sent and are processed on the next open day. Hidden on open days.
+  function showClosedNote() {
+    var note = document.getElementById("order-closed");
+    var openDays = S.schedule ? S.schedule.openDays : [];
+    var day = indiaNow().getDay();
+    var text = "";
+    if (openDays.length && openDays.indexOf(day) === -1) {
+      var next = (day + 1) % 7;
+      while (openDays.indexOf(next) === -1) next = (next + 1) % 7;
+      text = T("closedToday").replace("{day}", T("dayNames")[next]);
+    }
+    note.textContent = text;
+    note.hidden = !text;
+  }
+
   // ---- Render everything that depends on the language ----------------------
   function render() {
     document.documentElement.lang = lang;
@@ -80,6 +96,7 @@
       badge.classList.toggle("is-closed", !status.open);
       document.getElementById("status-text").textContent = status.text;
     }
+    showClosedNote();
 
     // Ticker (content repeated so the loop is seamless)
     var track = document.getElementById("ticker-track");
@@ -320,6 +337,7 @@
 
   // Keep the open/closed badge current
   window.setInterval(function () {
+    showClosedNote();
     var status = shopStatus();
     if (!status) return;
     document.getElementById("status").classList.toggle("is-closed", !status.open);

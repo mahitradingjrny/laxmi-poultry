@@ -224,6 +224,7 @@ html[lang="te"] .h1-lead { line-height: 1.45; }
 .order-form .btn { flex: 1 1 200px; }
 .order-form [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.14); }
 .form-error { color: #b3261e; font-weight: 700; margin: 8px 0 0; }
+.form-closed { color: var(--green-900); background: #dff5e8; font-weight: 600; font-size: 0.95rem; margin: 18px 0 0; padding: 10px 14px; border-radius: 14px; }
 .form-hint { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
 
 /* Photos */
