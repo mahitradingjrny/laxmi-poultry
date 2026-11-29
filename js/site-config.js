@@ -17,15 +17,14 @@ window.SITE = {
   // Text Google Maps searches for. Replace with the shop's exact map listing once it has one.
   mapQuery: "Hunter Road, Warangal, Telangana, India",
 
-  // TODO: fill these in. While they are empty, the Call / WhatsApp buttons stay hidden.
-  phone: "",        // e.g. "+91 98765 43210"
+  // TODO: add the WhatsApp number. While it is empty, the WhatsApp button stays hidden.
+  phone: "+91 93910 21908",
   whatsapp: "",     // digits only with country code, e.g. "919876543210"
   email: "laxmipoultryhntrrd@gmail.com",
 
-  // TODO: confirm real opening hours.
   hours: [
-    { days: "Monday – Saturday", time: "To be confirmed" },
-    { days: "Sunday", time: "To be confirmed" },
+    { days: "Monday – Saturday", time: "9:00 am – 8:00 pm" },
+    { days: "Sunday", time: "Closed" },
   ],
 
   // TODO: sample catalogue. Replace with what the shop actually stocks.
