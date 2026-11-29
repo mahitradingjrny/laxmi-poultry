@@ -184,8 +184,50 @@
     }
     if (S.email) show("[data-email]", "mailto:" + S.email, S.email);
 
-    document.getElementById("order-error").hidden = true;
-    all("#order-form [aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+    // Consultation fee and UPI payment box. The box is shown only once
+    // site-config.js has a UPI ID; the fee line only once a fee is set.
+    var consult = S.consultation || {};
+    var upiId = /^[\w.\-]+@[\w.\-]+$/.test(consult.upiId || "") ? consult.upiId : "";
+    var fee = Number(consult.fee) > 0 ? Number(consult.fee) : 0;
+    var feeLine = document.getElementById("consult-fee");
+    feeLine.textContent = fee ? T("payFee").replace("{fee}", fee.toLocaleString("en-IN")) : "";
+    // Price list: one row per entry in `consultation.prices`. A row whose amount
+    // is not a number is left out rather than shown with a wrong price.
+    var priceRows = document.getElementById("consult-prices");
+    priceRows.replaceChildren();
+    (consult.prices || []).forEach(function (p) {
+      var amount = Number(p.amount);
+      if (p.amount === "" || p.amount == null || !(amount >= 0)) return;
+      var row = el("tr");
+      var th = el("th", null, L(p.name));
+      if (p.text) th.appendChild(el("span", "price-desc", L(p.text)));
+      row.appendChild(th);
+      row.appendChild(el("td", null, amount ? "₹" + amount.toLocaleString("en-IN") : T("priceFree")));
+      priceRows.appendChild(row);
+    });
+    var hasPrices = priceRows.children.length > 0;
+    document.getElementById("consult-prices-block").hidden = !hasPrices;
+    // The single fee line would repeat the list, so it shows only without one.
+    feeLine.hidden = !fee || hasPrices;
+    document.getElementById("consult-pay").hidden = !upiId;
+    if (upiId) {
+      document.getElementById("consult-upi").textContent = upiId;
+      var qr = document.getElementById("consult-qr");
+      if (consult.upiQr) {
+        qr.src = "images/" + encodeURIComponent(consult.upiQr);
+        qr.alt = T("payQrAlt");
+      }
+      qr.hidden = !consult.upiQr;
+      // The pay link only works where a UPI app is installed, so phones only.
+      var payLink = document.getElementById("consult-pay-link");
+      payLink.href = "upi://pay?pa=" + upiId +
+        "&pn=" + encodeURIComponent(consult.upiName || S.name.en) +
+        (fee ? "&am=" + fee.toFixed(2) : "") +
+        "&cu=INR&tn=" + encodeURIComponent("Consultation");
+      payLink.hidden = !/Android|iPhone|iPad/i.test(navigator.userAgent);
+    }
+
+    forms.forEach(function (f) { f.clear(); });
   }
 
   // ---- One-time setup --------------------------------------------------------
@@ -200,77 +242,132 @@
     render();
   });
 
-  // Order form: builds the order as text and hands it to WhatsApp or the email app.
-  // Nothing is stored or sent by the website itself.
-  var form = document.getElementById("order-form");
-  var orderError = document.getElementById("order-error");
-
-  function orderText() {
-    var f = form.elements;
-    var lines = [
-      T("msgTitle") + " " + L(S.shortName),
-      "",
-      T("msgName") + ": " + f.name.value.trim(),
-      T("msgPhone") + ": " + f.phone.value.trim(),
-      "",
-      T("msgItems") + ":",
-      f.items.value.trim(),
-    ];
-    if (f.pickup.value.trim()) lines.push("", T("msgPickup") + ": " + f.pickup.value.trim());
-    lines.push("", T("msgFooter"));
-    return lines.join("\n");
-  }
-
-  function orderProblem() {
-    var f = form.elements;
-    if (!f.name.value.trim()) return { field: f.name, text: T("errName") };
-    if (!f.phone.validity.valid || f.phone.value.replace(/\D/g, "").length < 10)
-      return { field: f.phone, text: T("errPhone") };
-    if (!f.items.value.trim()) return { field: f.items, text: T("errItems") };
-    return null;
-  }
-
+  // Order and consultation forms: each builds its request as text and hands it to
+  // WhatsApp or the email app. Nothing is stored or sent by the website itself.
   var senders = {
     whatsapp: S.whatsapp && function (text) {
       window.open("https://wa.me/" + S.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     },
-    email: S.email && function (text, name) {
+    email: S.email && function (text, subject) {
       window.location.href = "mailto:" + S.email +
-        "?subject=" + encodeURIComponent(T("msgSubject") + " " + name) +
+        "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(text);
     },
   };
 
-  function clearProblem() {
-    orderError.hidden = true;
-    all("#order-form [aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+  function phoneBad(field) {
+    return !field.validity.valid || field.value.replace(/\D/g, "").length < 10;
   }
 
-  // Check the form and send it. The error is placed directly under the field
-  // that needs fixing, so it stays in view above a phone's keyboard.
-  function sendOrder(kind) {
-    var problem = orderProblem();
-    clearProblem();
-    if (problem) {
-      orderError.textContent = problem.text;
-      problem.field.insertAdjacentElement("afterend", orderError);
-      problem.field.setAttribute("aria-invalid", "true");
-      orderError.hidden = false;
-      problem.field.focus({ preventScroll: true });
-      problem.field.scrollIntoView({ block: "center" });
-      return;
+  // Wires up one form. `opts`: form and error element ids, the attribute on its
+  // send buttons, `problem(fields)` and `text(fields)`, and the email subject key.
+  function setupForm(opts) {
+    var form = document.getElementById(opts.form);
+    var error = document.getElementById(opts.error);
+
+    function clear() {
+      error.hidden = true;
+      all("#" + opts.form + " [aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
     }
-    senders[kind](orderText(), form.elements.name.value.trim());
+
+    // Check the form and send it. The error is placed directly under the field
+    // that needs fixing, so it stays in view above a phone's keyboard.
+    function send(kind) {
+      var problem = opts.problem(form.elements);
+      clear();
+      if (problem) {
+        error.textContent = problem.text;
+        problem.field.insertAdjacentElement("afterend", error);
+        problem.field.setAttribute("aria-invalid", "true");
+        error.hidden = false;
+        problem.field.focus({ preventScroll: true });
+        problem.field.scrollIntoView({ block: "center" });
+        return;
+      }
+      senders[kind](opts.text(form.elements), T(opts.subject) + " " + form.elements.name.value.trim());
+    }
+
+    all("[" + opts.buttons + "]").forEach(function (button) {
+      var kind = button.getAttribute(opts.buttons);
+      if (!senders[kind]) return;
+      button.hidden = false;
+      button.addEventListener("click", function () { send(kind); });
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("input", clear);
+
+    var api = { form: form, send: send, clear: clear };
+    forms.push(api);
+    return api;
   }
 
-  all("[data-order-send]").forEach(function (button) {
-    var kind = button.getAttribute("data-order-send");
-    if (!senders[kind]) return;
-    button.hidden = false;
-    button.addEventListener("click", function () { sendOrder(kind); });
+  var forms = [];
+
+  var order = setupForm({
+    form: "order-form",
+    error: "order-error",
+    buttons: "data-order-send",
+    subject: "msgSubject",
+    problem: function (f) {
+      if (!f.name.value.trim()) return { field: f.name, text: T("errName") };
+      if (phoneBad(f.phone)) return { field: f.phone, text: T("errPhone") };
+      if (!f.items.value.trim()) return { field: f.items, text: T("errItems") };
+      return null;
+    },
+    text: function (f) {
+      var lines = [
+        T("msgTitle") + " " + L(S.shortName),
+        "",
+        T("msgName") + ": " + f.name.value.trim(),
+        T("msgPhone") + ": " + f.phone.value.trim(),
+        "",
+        T("msgItems") + ":",
+        f.items.value.trim(),
+      ];
+      if (f.pickup.value.trim()) lines.push("", T("msgPickup") + ": " + f.pickup.value.trim());
+      lines.push("", T("msgFooter"));
+      return lines.join("\n");
+    },
   });
-  form.addEventListener("submit", function (e) { e.preventDefault(); });
-  form.addEventListener("input", clearProblem);
+  var form = order.form;
+
+  var consultation = setupForm({
+    form: "consult-form",
+    error: "consult-error",
+    buttons: "data-consult-send",
+    subject: "cMsgSubject",
+    problem: function (f) {
+      if (!f.name.value.trim()) return { field: f.name, text: T("errName") };
+      if (phoneBad(f.phone)) return { field: f.phone, text: T("errPhone") };
+      if (!f.animal.value.trim()) return { field: f.animal, text: T("errAnimal") };
+      if (!f.details.value.trim()) return { field: f.details, text: T("errDetails") };
+      return null;
+    },
+    text: function (f) {
+      var lines = [
+        T("cMsgTitle") + " " + L(S.shortName),
+        "",
+        T("msgName") + ": " + f.name.value.trim(),
+        T("msgPhone") + ": " + f.phone.value.trim(),
+        T("cMsgAnimal") + ": " + f.animal.value.trim(),
+        "",
+        T("cMsgDetails") + ":",
+        f.details.value.trim(),
+      ];
+      if (f.time.value.trim()) lines.push("", T("cMsgTime") + ": " + f.time.value.trim());
+      return lines.join("\n");
+    },
+  });
+
+  // Copy the UPI ID. Where the browser cannot copy, the ID can still be selected by hand.
+  document.getElementById("consult-copy").addEventListener("click", function () {
+    var button = this;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(document.getElementById("consult-upi").textContent).then(function () {
+      button.textContent = T("payCopied");
+      window.setTimeout(function () { button.textContent = T("payCopy"); }, 2000);
+    }, function () { /* copying refused: leave the button as it is */ });
+  });
 
   // The general WhatsApp buttons (header area, contact section, bottom bar) open a
   // plain enquiry. If the customer has already typed an order, send that instead
@@ -280,18 +377,20 @@
       link.addEventListener("click", function (e) {
         if (!form.elements.items.value.trim()) return;
         e.preventDefault();
-        sendOrder("whatsapp");
+        order.send("whatsapp");
       });
     });
   }
 
-  // On a phone the heading and the three steps fill the screen, so "Order" links
-  // go straight to the form fields there.
-  all('a[href="#order"]').forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      if (!window.matchMedia("(max-width: 900px)").matches) return;
-      e.preventDefault();
-      form.scrollIntoView();
+  // On a phone the heading and the three steps fill the screen, so "Order" and
+  // "Consult" links go straight to the form fields there.
+  [["#order", form], ["#consult", consultation.form]].forEach(function (pair) {
+    all('a[href="' + pair[0] + '"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        if (!window.matchMedia("(max-width: 900px)").matches) return;
+        e.preventDefault();
+        pair[1].scrollIntoView();
+      });
     });
   });
 

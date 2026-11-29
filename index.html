@@ -24,6 +24,7 @@
       <nav id="nav" class="nav" aria-label="Main">
         <a href="#products" data-i18n="navProducts">Products</a>
         <a href="#order" data-i18n="navOrder">Order</a>
+        <a href="#consult" data-i18n="navConsult">Consult</a>
         <a href="#photos" data-photos hidden data-i18n="navPhotos">Photos</a>
         <a href="#visit" data-i18n="navVisit">Visit</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
@@ -122,6 +123,66 @@
             <button type="button" class="btn btn-sun" data-order-send="email" hidden><span aria-hidden="true">✉️</span> <span data-i18n="sendEmail">Send by email</span></button>
           </div>
           <p class="form-hint" data-i18n="formHint"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="consult" class="section section-cream">
+      <div class="wrap order">
+        <div class="reveal">
+          <span class="kicker" aria-hidden="true">🩺</span>
+          <h2 data-i18n="consultTitle">Book a poultry consultation</h2>
+          <p class="section-lead" data-i18n="consultLead"></p>
+          <ol class="steps">
+            <li><span class="step-num">1</span><span data-i18n="cStep1"></span></li>
+            <li><span class="step-num">2</span><span data-i18n="cStep2"></span></li>
+            <li><span class="step-num">3</span><span data-i18n="cStep3"></span></li>
+          </ol>
+          <p id="consult-fee" class="pay-fee" hidden></p>
+          <!-- Shown only when site-config.js lists rows in `consultation.prices`. -->
+          <div id="consult-prices-block" hidden>
+            <table class="hours prices">
+              <caption data-i18n="pricesTitle">Consultation prices</caption>
+              <tbody id="consult-prices"></tbody>
+            </table>
+            <p class="note" data-i18n="pricesNote"></p>
+          </div>
+          <!-- Shown only when site-config.js has a UPI ID in `consultation.upiId`. -->
+          <div id="consult-pay" class="pay-box" hidden>
+            <h3 data-i18n="payTitle">Pay by UPI</h3>
+            <img id="consult-qr" class="pay-qr" alt="" hidden>
+            <p class="pay-id">
+              <span data-i18n="payIdLabel">UPI ID:</span>
+              <code id="consult-upi"></code>
+              <button type="button" id="consult-copy" class="pay-copy" data-i18n="payCopy">Copy</button>
+            </p>
+            <a id="consult-pay-link" class="btn btn-green" hidden><span aria-hidden="true">📲</span> <span data-i18n="payOpen">Pay with a UPI app</span></a>
+            <p class="note" data-i18n="payNote"></p>
+          </div>
+        </div>
+        <form id="consult-form" class="order-form reveal" novalidate>
+          <label for="consult-name" data-i18n="fName">Your name</label>
+          <input id="consult-name" name="name" type="text" autocomplete="name" required maxlength="80">
+
+          <label for="consult-phone" data-i18n="fPhone">Phone number</label>
+          <input id="consult-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
+                 pattern="[0-9+\s\-]{10,16}" maxlength="16" data-i18n-placeholder="fPhonePh">
+
+          <label for="consult-animal" data-i18n="cAnimal">Which poultry birds, and how many?</label>
+          <input id="consult-animal" name="animal" type="text" required maxlength="120" data-i18n-placeholder="cAnimalPh">
+
+          <label for="consult-details" data-i18n="cDetails">What do you need help with?</label>
+          <textarea id="consult-details" name="details" rows="5" required maxlength="1000" data-i18n-placeholder="cDetailsPh"></textarea>
+
+          <label for="consult-time"><span data-i18n="cTime">When is a good time to call you?</span> <span class="optional" data-i18n="fOptional">(optional)</span></label>
+          <input id="consult-time" name="time" type="text" maxlength="80" data-i18n-placeholder="cTimePh">
+
+          <p id="consult-error" class="form-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn btn-whatsapp" data-consult-send="whatsapp" hidden><span aria-hidden="true">💬</span> <span data-i18n="sendWhatsapp">Send on WhatsApp</span></button>
+            <button type="button" class="btn btn-sun" data-consult-send="email" hidden><span aria-hidden="true">✉️</span> <span data-i18n="sendEmail">Send by email</span></button>
+          </div>
+          <p class="form-hint" data-i18n="cFormHint"></p>
         </form>
       </div>
     </section>

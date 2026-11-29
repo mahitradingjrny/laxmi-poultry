@@ -86,6 +86,36 @@ window.SITE = {
     te: "కొన్ని వెటర్నరీ మందులు పశువైద్యుని ప్రిస్క్రిప్షన్ ఉంటేనే ఇవ్వబడతాయి. తీసుకోవడానికి వచ్చేటప్పుడు దయచేసి దాన్ని తీసుకురండి.",
   },
 
+  // Consultation section. Requests go to `whatsapp` and `email` above, like orders.
+  // The "Pay by UPI" box stays hidden until `upiId` is filled in.
+  consultation: {
+    fee: 0,        // fee in rupees, for example 200. Leave 0 to show no fee on the site.
+    upiId: "",     // the shop's UPI ID, for example name@bank
+    upiName: "",   // name the UPI app should show for the payee. Empty = the shop name.
+    upiQr: "",     // optional: file name of the shop's UPI QR picture saved in website/images/
+    // Price list shown in the consultation section. To change a price, edit `amount`
+    // (rupees, digits only; 0 shows "Free"). Empty list `[]` = the price list is hidden.
+    // Do not list diagnosis, treatment or prescribing: the owner is not a registered
+    // veterinarian or doctor (Mahi, 2026-11-29).
+    prices: [
+      {
+        name: { en: "Basic Consultation", te: "ప్రాథమిక సలహా" },
+        text: { en: "General advice on poultry health.", te: "కోళ్ల ఆరోగ్యంపై సాధారణ సలహా." },
+        amount: 0,
+      },
+      {
+        name: { en: "Vaccine Consultation", te: "టీకాల సలహా" },
+        text: { en: "Vaccination schedule and recommendations.", te: "టీకాల షెడ్యూల్ మరియు సూచనలు." },
+        amount: 300,
+      },
+      {
+        name: { en: "Feed Formulation", te: "ఫీడ్ ఫార్ములేషన్" },
+        text: { en: "Custom feed mix for poultry growth.", te: "కోళ్ల పెరుగుదలకు తగిన ప్రత్యేక ఫీడ్ మిశ్రమం." },
+        amount: 500,
+      },
+    ],
+  },
+
   // Shop photos. Save image files in website/images/ and list them here.
   // The Photos section and its menu link stay hidden while this list is empty.
   // Example:

@@ -227,6 +227,23 @@ html[lang="te"] .h1-lead { line-height: 1.45; }
 .form-closed { color: var(--green-900); background: #dff5e8; font-weight: 600; font-size: 0.95rem; margin: 18px 0 0; padding: 10px 14px; border-radius: 14px; }
 .form-hint { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
 
+/* Consultation (reuses the order layout and form) */
+.section-cream .steps li { background: var(--white); border-color: #eadfbf; }
+.pay-fee { font-weight: 800; font-size: 1.15rem; color: var(--green-900); }
+.hours.prices { margin-bottom: 8px; }
+.hours.prices th, .hours.prices td { background: var(--white); }
+.hours.prices th { font-weight: 700; color: var(--green-900); }
+.hours.prices td { font-weight: 800; color: var(--green-900); white-space: nowrap; vertical-align: top; }
+.price-desc { display: block; font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.pay-box { margin-top: 22px; padding: 24px; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); border-left: 6px solid var(--leaf); }
+.pay-box h3 { color: var(--green-900); }
+.pay-qr { display: block; width: 200px; max-width: 100%; height: auto; margin: 0 0 14px; border-radius: 12px; }
+.pay-id { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; }
+.pay-id code { font: inherit; font-weight: 800; padding: 6px 12px; border-radius: 10px; background: var(--cream); user-select: all; overflow-wrap: anywhere; }
+.pay-copy { font: inherit; font-weight: 700; cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--green-900); background: transparent; color: var(--green-900); }
+.pay-copy:hover { background: var(--green-900); color: var(--white); }
+.pay-box .note { margin: 14px 0 0; }
+
 /* Photos */
 .photo-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 .photo { margin: 0; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -298,8 +315,8 @@ html[lang="te"] .h1-lead { line-height: 1.45; }
   .chip { width: 46px; height: 46px; font-size: 1.35rem; }
   .order, .visit { grid-template-columns: 1fr; }
   .map { min-height: 320px; }
-}
-@media (max-width: 760px) {
+
+  /* The menu has five or six links, so it folds into the button from here down. */
   .nav-toggle { display: block; }
   .nav {
     display: none; position: absolute; left: 12px; right: 12px; top: 72px; margin: 0;
@@ -308,6 +325,8 @@ html[lang="te"] .h1-lead { line-height: 1.45; }
   }
   .nav.open { display: flex; }
   .nav a { padding: 12px 14px; }
+}
+@media (max-width: 760px) {
   .brand { font-size: 1rem; }
   .brand-mark { width: 38px; height: 38px; font-size: 1.25rem; }
   .lang-toggle { padding: 8px 12px; font-size: 0.95rem; }
