@@ -202,7 +202,10 @@
       var th = el("th", null, L(p.name));
       if (p.text) th.appendChild(el("span", "price-desc", L(p.text)));
       row.appendChild(th);
-      row.appendChild(el("td", null, amount ? "₹" + amount.toLocaleString("en-IN") : T("priceFree")));
+      var price = amount ? "₹" + amount.toLocaleString("en-IN") : T("priceFree");
+      var max = Number(p.amountMax);
+      if (amount && max > amount) price += " – ₹" + max.toLocaleString("en-IN");  // a range
+      row.appendChild(el("td", null, price));
       priceRows.appendChild(row);
     });
     var hasPrices = priceRows.children.length > 0;

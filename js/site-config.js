@@ -94,24 +94,22 @@ window.SITE = {
     upiName: "",   // name the UPI app should show for the payee. Empty = the shop name.
     upiQr: "",     // optional: file name of the shop's UPI QR picture saved in website/images/
     // Price list shown in the consultation section. To change a price, edit `amount`
-    // (rupees, digits only; 0 shows "Free"). Empty list `[]` = the price list is hidden.
+    // (rupees, digits only; 0 shows "Free"). For a range, also give `amountMax`:
+    // amount 2000 with amountMax 5000 shows "₹2,000 – ₹5,000". Empty list `[]` = hidden.
     // Do not list diagnosis, treatment or prescribing: the owner is not a registered
     // veterinarian or doctor (Mahi, 2026-11-29).
     prices: [
       {
-        name: { en: "Basic Consultation", te: "ప్రాథమిక సలహా" },
-        text: { en: "General advice on poultry health.", te: "కోళ్ల ఆరోగ్యంపై సాధారణ సలహా." },
-        amount: 0,
+        name: { en: "Consultation (30 minutes)", te: "సలహా (30 నిమిషాలు)" },
+        text: { en: "One-to-one advice on poultry farming.", te: "కోళ్ల పెంపకంపై వ్యక్తిగత సలహా." },
+        amount: 2000,
+        amountMax: 5000,
       },
       {
-        name: { en: "Vaccine Consultation", te: "టీకాల సలహా" },
-        text: { en: "Vaccination schedule and recommendations.", te: "టీకాల షెడ్యూల్ మరియు సూచనలు." },
-        amount: 300,
-      },
-      {
-        name: { en: "Feed Formulation", te: "ఫీడ్ ఫార్ములేషన్" },
-        text: { en: "Custom feed mix for poultry growth.", te: "కోళ్ల పెరుగుదలకు తగిన ప్రత్యేక ఫీడ్ మిశ్రమం." },
-        amount: 500,
+        name: { en: "Farm Setup", te: "ఫారం ఏర్పాటు" },
+        text: { en: "Guidance on setting up a poultry farm.", te: "కోళ్ల ఫారం ఏర్పాటుకు మార్గదర్శకత్వం." },
+        amount: 25000,
+        amountMax: 35000,
       },
     ],
   },
