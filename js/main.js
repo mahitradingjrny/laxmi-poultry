@@ -115,6 +115,68 @@
     });
   }
 
+  // Order form: builds the order as text and hands it to WhatsApp or the email app.
+  // Nothing is stored or sent by the website itself.
+  var form = document.getElementById("order-form");
+  var orderError = document.getElementById("order-error");
+  setText("[data-order-note]", S.orderNote || "");
+
+  function orderText() {
+    var f = form.elements;
+    var lines = [
+      "New order for " + S.shortName,
+      "",
+      "Name: " + f.name.value.trim(),
+      "Phone: " + f.phone.value.trim(),
+      "",
+      "Items:",
+      f.items.value.trim(),
+    ];
+    if (f.pickup.value.trim()) lines.push("", "Pickup: " + f.pickup.value.trim());
+    lines.push("", "Collect from the shop, pay at the shop.");
+    return lines.join("\n");
+  }
+
+  function orderProblem() {
+    var f = form.elements;
+    if (!f.name.value.trim()) return { field: f.name, text: "Please enter your name." };
+    if (!f.phone.validity.valid || f.phone.value.replace(/\D/g, "").length < 10)
+      return { field: f.phone, text: "Please enter a phone number we can call you back on." };
+    if (!f.items.value.trim()) return { field: f.items, text: "Please tell us what you need." };
+    return null;
+  }
+
+  var senders = {
+    whatsapp: S.whatsapp && function (text) {
+      window.open("https://wa.me/" + S.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    },
+    email: S.email && function (text, name) {
+      window.location.href = "mailto:" + S.email +
+        "?subject=" + encodeURIComponent("Order from " + name) +
+        "&body=" + encodeURIComponent(text);
+    },
+  };
+
+  form.querySelectorAll("[data-order-send]").forEach(function (button) {
+    var send = senders[button.getAttribute("data-order-send")];
+    if (!send) return;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var problem = orderProblem();
+      if (problem) {
+        orderError.textContent = problem.text;
+        orderError.hidden = false;
+        problem.field.focus();
+        return;
+      }
+      orderError.hidden = true;
+      send(orderText(), form.elements.name.value.trim());
+    });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+  });
+
   // Mobile menu
   var toggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("nav");

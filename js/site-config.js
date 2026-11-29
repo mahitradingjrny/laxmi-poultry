@@ -18,11 +18,14 @@ window.SITE = {
   // Text Google Maps searches for. Replace with the shop's exact map listing once it has one.
   mapQuery: "1-7-973, Hunter Road, Hanamkonda, Warangal, Telangana, India",
 
-  // WhatsApp uses the same number as `phone`, but is deliberately left off until the
-  // shop details are finalised. To turn the button on, set whatsapp to "919391021908".
+  // Orders from the website are sent to `whatsapp` and `email`.
+  // Clear either one to remove its buttons from the site.
   phone: "+91 93910 21908",
-  whatsapp: "",     // digits only with country code, e.g. "919876543210"
+  whatsapp: "919391021908",     // digits only, with country code
   email: "laxmipoultryhntrrd@gmail.com",
+
+  // Shown under the ordering steps.
+  orderNote: "Some veterinary medicines can only be given against a veterinarian's prescription. Please bring it when you collect.",
 
   hours: [
     { days: "Monday – Saturday", time: "9:00 am – 8:00 pm" },
