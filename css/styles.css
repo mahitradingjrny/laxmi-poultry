@@ -222,7 +222,8 @@ html[lang="te"] .h1-lead { line-height: 1.45; }
 .order-form textarea { resize: vertical; }
 .order-form .actions { margin-top: 20px; }
 .order-form .btn { flex: 1 1 200px; }
-.form-error { color: #b3261e; font-weight: 700; margin: 14px 0 0; }
+.order-form [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.14); }
+.form-error { color: #b3261e; font-weight: 700; margin: 8px 0 0; }
 .form-hint { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
 
 /* Photos */

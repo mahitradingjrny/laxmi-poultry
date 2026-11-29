@@ -167,8 +167,8 @@
     }
     if (S.email) show("[data-email]", "mailto:" + S.email, S.email);
 
-    var orderError = document.getElementById("order-error");
-    orderError.hidden = true;
+    document.getElementById("order-error").hidden = true;
+    all("#order-form [aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
   }
 
   // ---- One-time setup --------------------------------------------------------
@@ -224,23 +224,59 @@
     },
   };
 
+  function clearProblem() {
+    orderError.hidden = true;
+    all("#order-form [aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+  }
+
+  // Check the form and send it. The error is placed directly under the field
+  // that needs fixing, so it stays in view above a phone's keyboard.
+  function sendOrder(kind) {
+    var problem = orderProblem();
+    clearProblem();
+    if (problem) {
+      orderError.textContent = problem.text;
+      problem.field.insertAdjacentElement("afterend", orderError);
+      problem.field.setAttribute("aria-invalid", "true");
+      orderError.hidden = false;
+      problem.field.focus({ preventScroll: true });
+      problem.field.scrollIntoView({ block: "center" });
+      return;
+    }
+    senders[kind](orderText(), form.elements.name.value.trim());
+  }
+
   all("[data-order-send]").forEach(function (button) {
-    var send = senders[button.getAttribute("data-order-send")];
-    if (!send) return;
+    var kind = button.getAttribute("data-order-send");
+    if (!senders[kind]) return;
     button.hidden = false;
-    button.addEventListener("click", function () {
-      var problem = orderProblem();
-      if (problem) {
-        orderError.textContent = problem.text;
-        orderError.hidden = false;
-        problem.field.focus();
-        return;
-      }
-      orderError.hidden = true;
-      send(orderText(), form.elements.name.value.trim());
-    });
+    button.addEventListener("click", function () { sendOrder(kind); });
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("input", clearProblem);
+
+  // The general WhatsApp buttons (header area, contact section, bottom bar) open a
+  // plain enquiry. If the customer has already typed an order, send that instead
+  // so it is not lost.
+  if (senders.whatsapp) {
+    all("a[data-whatsapp]").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        if (!form.elements.items.value.trim()) return;
+        e.preventDefault();
+        sendOrder("whatsapp");
+      });
+    });
+  }
+
+  // On a phone the heading and the three steps fill the screen, so "Order" links
+  // go straight to the form fields there.
+  all('a[href="#order"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (!window.matchMedia("(max-width: 900px)").matches) return;
+      e.preventDefault();
+      form.scrollIntoView();
+    });
+  });
 
   // Mobile menu
   var navToggle = document.getElementById("nav-toggle");
