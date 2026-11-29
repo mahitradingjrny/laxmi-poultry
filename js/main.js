@@ -15,10 +15,12 @@
     });
   }
 
-  var addressLine = [S.address.line1, S.address.city, S.address.state, S.address.country].join(", ");
+  var addressLine = [S.address.line1, S.address.area, S.address.city, S.address.state, S.address.country]
+    .filter(Boolean)
+    .join(", ");
   var mapsLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.mapQuery);
 
-  document.title = S.name + " | " + S.address.line1 + ", " + S.address.city;
+  document.title = S.name + " | Hunter Road, " + S.address.city;
   setText("[data-name]", S.name);
   setText("[data-short-name]", S.shortName);
   setText("[data-tagline]", S.tagline);

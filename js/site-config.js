@@ -9,13 +9,14 @@ window.SITE = {
     "Visit us or call to ask about the products you need.",
 
   address: {
-    line1: "Hunter Road",
+    line1: "1-7-973, Hunter Road",
+    area: "Hanamkonda",
     city: "Warangal",
     state: "Telangana",
     country: "India",
   },
   // Text Google Maps searches for. Replace with the shop's exact map listing once it has one.
-  mapQuery: "Hunter Road, Warangal, Telangana, India",
+  mapQuery: "1-7-973, Hunter Road, Hanamkonda, Warangal, Telangana, India",
 
   // WhatsApp uses the same number as `phone`, but is deliberately left off until the
   // shop details are finalised. To turn the button on, set whatsapp to "919391021908".
