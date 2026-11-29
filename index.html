@@ -4,144 +4,196 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laxmi Poultry and Veterinary Products | Hunter Road, Warangal</title>
-  <meta name="description" content="Laxmi Poultry and Veterinary Products, Hunter Road, Warangal, Telangana. Poultry and veterinary supplies. Open Monday to Saturday, 9 am to 8 pm.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐔</text></svg>">
+  <meta name="description" content="Laxmi Poultry and Veterinary Products, Hunter Road, Hanamkonda, Warangal. Poultry and veterinary supplies. Order on WhatsApp. Open Monday to Saturday, 9 am to 8 pm.">
+  <meta name="theme-color" content="#0f3d2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">🐔</span>
-        <span data-short-name>Laxmi Poultry &amp; Vet</span>
+        <span class="brand-mark" aria-hidden="true">🐓</span>
+        <span data-site="shortName">Laxmi Poultry &amp; Vet</span>
       </a>
-      <button id="nav-toggle" class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
       <nav id="nav" class="nav" aria-label="Main">
-        <a href="#products">Products</a>
-        <a href="#order">Order</a>
-        <a href="#photos" data-photos hidden>Photos</a>
-        <a href="#why">Good to know</a>
-        <a href="#visit">Visit</a>
-        <a href="#contact">Contact</a>
+        <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#order" data-i18n="navOrder">Order</a>
+        <a href="#photos" data-photos hidden data-i18n="navPhotos">Photos</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
+      <div class="header-tools">
+        <button id="lang-toggle" class="lang-toggle" type="button">
+          <span aria-hidden="true">🌐</span> <span data-i18n="switchTo">తెలుగు</span>
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section id="top" class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Hunter Road · Hanamkonda · Warangal</p>
-        <h1 data-name>Laxmi Poultry and Veterinary Products</h1>
-        <p class="lead" data-tagline></p>
-        <p class="intro" data-intro></p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#order">Place an order</a>
-          <a class="btn btn-light" data-maps-link href="#visit" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn-whatsapp" data-whatsapp hidden target="_blank" rel="noopener">WhatsApp us</a>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p id="status" class="status" hidden><span class="dot" aria-hidden="true"></span><span id="status-text"></span></p>
+          <p class="eyebrow" data-site="locality"></p>
+          <h1>
+            <span class="h1-lead" data-site="nameLead">Laxmi</span>
+            <span class="h1-rest" data-site="nameRest">Poultry and Veterinary Products</span>
+          </h1>
+          <p class="lead" data-site="intro"></p>
+          <div class="actions">
+            <a class="btn btn-sun btn-lg" href="#order"><span aria-hidden="true">🛒</span> <span data-i18n="ctaOrder">Place an order</span></a>
+            <a class="btn btn-whatsapp btn-lg" data-whatsapp hidden target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-i18n="ctaWhatsapp">WhatsApp us</span></a>
+            <a class="btn btn-ghost btn-lg" data-maps-link target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <span data-i18n="ctaDirections">Get directions</span></a>
+          </div>
+          <p class="hero-badge"><span aria-hidden="true">✓</span> <span data-i18n="heroBadge"></span></p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="disc"><span class="bird">🐓</span></div>
+          <span class="chip c1">🥚</span>
+          <span class="chip c2">🌾</span>
+          <span class="chip c3">💊</span>
+          <span class="chip c4">🐄</span>
+          <span class="chip c5">🐣</span>
         </div>
       </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,48 C240,96 480,0 720,36 C960,72 1200,90 1440,30 L1440,90 L0,90 Z"></path>
+      </svg>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div id="ticker-track" class="ticker-track"></div>
+    </div>
 
     <section id="products" class="section">
       <div class="wrap">
-        <h2>What we offer</h2>
-        <p class="section-lead" data-catalogue-note></p>
-        <div id="product-grid" class="grid"></div>
+        <div class="section-head reveal">
+          <span class="kicker" aria-hidden="true">🧺</span>
+          <h2 data-i18n="productsTitle">What we offer</h2>
+          <p class="section-lead" data-site="catalogueNote"></p>
+        </div>
+        <div id="product-grid" class="product-grid reveal"></div>
       </div>
     </section>
 
-    <section id="order" class="section section-tint">
+    <section id="order" class="section section-green">
       <div class="wrap order">
-        <div>
-          <h2>Place an order</h2>
-          <p class="section-lead">Tell us what you need and send it to the shop. We will call you back to confirm availability and price.</p>
+        <div class="reveal">
+          <span class="kicker" aria-hidden="true">🛒</span>
+          <h2 data-i18n="orderTitle">Place an order</h2>
+          <p class="section-lead" data-i18n="orderLead"></p>
           <ol class="steps">
-            <li>Fill in the form and send it by WhatsApp or email.</li>
-            <li>We confirm what is in stock and the total.</li>
-            <li>Collect from the shop and pay there.</li>
+            <li><span class="step-num">1</span><span data-i18n="step1"></span></li>
+            <li><span class="step-num">2</span><span data-i18n="step2"></span></li>
+            <li><span class="step-num">3</span><span data-i18n="step3"></span></li>
           </ol>
-          <p class="note" data-order-note></p>
+          <p class="note" data-site="orderNote"></p>
         </div>
-        <form id="order-form" class="order-form" novalidate>
-          <label for="order-name">Your name</label>
+        <form id="order-form" class="order-form reveal" novalidate>
+          <label for="order-name" data-i18n="fName">Your name</label>
           <input id="order-name" name="name" type="text" autocomplete="name" required maxlength="80">
 
-          <label for="order-phone">Phone number</label>
+          <label for="order-phone" data-i18n="fPhone">Phone number</label>
           <input id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
-                 pattern="[0-9+\s\-]{10,16}" maxlength="16" placeholder="10-digit mobile number">
+                 pattern="[0-9+\s\-]{10,16}" maxlength="16" data-i18n-placeholder="fPhonePh">
 
-          <label for="order-items">What do you need?</label>
-          <textarea id="order-items" name="items" rows="5" required maxlength="1000"
-                    placeholder="One item per line, with quantity. For example:&#10;Layer feed – 2 bags"></textarea>
+          <label for="order-items" data-i18n="fItems">What do you need?</label>
+          <textarea id="order-items" name="items" rows="5" required maxlength="1000" data-i18n-placeholder="fItemsPh"></textarea>
 
-          <label for="order-pickup">When will you collect? <span class="optional">(optional)</span></label>
-          <input id="order-pickup" name="pickup" type="text" maxlength="80" placeholder="For example: tomorrow evening">
+          <label for="order-pickup"><span data-i18n="fPickup">When will you collect?</span> <span class="optional" data-i18n="fOptional">(optional)</span></label>
+          <input id="order-pickup" name="pickup" type="text" maxlength="80" data-i18n-placeholder="fPickupPh">
 
           <p id="order-error" class="form-error" role="alert" hidden></p>
           <div class="actions">
-            <button type="button" class="btn btn-whatsapp" data-order-send="whatsapp" hidden>Send on WhatsApp</button>
-            <button type="button" class="btn btn-primary" data-order-send="email" hidden>Send by email</button>
+            <button type="button" class="btn btn-whatsapp" data-order-send="whatsapp" hidden><span aria-hidden="true">💬</span> <span data-i18n="sendWhatsapp">Send on WhatsApp</span></button>
+            <button type="button" class="btn btn-sun" data-order-send="email" hidden><span aria-hidden="true">✉️</span> <span data-i18n="sendEmail">Send by email</span></button>
           </div>
-          <p class="form-hint">Sending opens WhatsApp or your email app with the order typed out. Nothing is sent until you press send there.</p>
+          <p class="form-hint" data-i18n="formHint"></p>
         </form>
       </div>
     </section>
 
     <section id="photos" class="section" data-photos hidden>
       <div class="wrap">
-        <h2>Photos</h2>
+        <div class="section-head reveal">
+          <span class="kicker" aria-hidden="true">📷</span>
+          <h2 data-i18n="photosTitle">Photos</h2>
+        </div>
         <div id="photo-grid" class="photo-grid"></div>
       </div>
     </section>
 
     <section id="why" class="section">
       <div class="wrap">
-        <h2>Good to know</h2>
-        <div id="strengths" class="strengths"></div>
+        <div class="section-head reveal">
+          <span class="kicker" aria-hidden="true">✨</span>
+          <h2 data-i18n="whyTitle">Good to know</h2>
+        </div>
+        <div id="strengths" class="strengths reveal"></div>
       </div>
     </section>
 
-    <section id="visit" class="section section-tint">
+    <section id="visit" class="section section-cream">
       <div class="wrap visit">
-        <div>
-          <h2>Visit the shop</h2>
+        <div class="visit-card reveal">
+          <span class="kicker" aria-hidden="true">📍</span>
+          <h2 data-i18n="visitTitle">Visit the shop</h2>
           <p class="address">
-            <strong data-name></strong><br>
-            <span data-address></span>
+            <strong data-site="name"></strong><br>
+            <span data-site="address"></span>
           </p>
           <table class="hours">
-            <caption>Opening hours</caption>
+            <caption data-i18n="hoursTitle">Opening hours</caption>
             <tbody id="hours"></tbody>
           </table>
-          <a class="btn btn-primary" data-maps-link target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="btn btn-green" data-maps-link target="_blank" rel="noopener"><span aria-hidden="true">🧭</span> <span data-i18n="openMaps">Open in Google Maps</span></a>
         </div>
-        <iframe id="map" class="map" title="Map showing Hunter Road, Warangal" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="map" class="map reveal" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
-    <section id="contact" class="section section-dark">
-      <div class="wrap">
-        <h2>Get in touch</h2>
-        <p class="section-lead">Call or email us to ask about products and availability.</p>
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner reveal">
+        <h2 data-i18n="contactTitle">Get in touch</h2>
+        <p data-i18n="contactLead"></p>
         <div class="actions">
-          <a class="btn btn-light" data-call hidden>📞 <span data-label>Call</span></a>
-          <a class="btn btn-whatsapp" data-whatsapp hidden target="_blank" rel="noopener">WhatsApp us</a>
-          <a class="btn btn-light" data-email hidden>✉️ <span data-label>Email</span></a>
+          <a class="btn btn-dark btn-lg" data-call hidden><span aria-hidden="true">📞</span> <span data-label>Call</span></a>
+          <a class="btn btn-whatsapp btn-lg" data-whatsapp hidden target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-i18n="ctaWhatsapp">WhatsApp us</span></a>
+          <a class="btn btn-dark btn-lg btn-email" data-email hidden><span aria-hidden="true">✉️</span> <span data-label>Email</span></a>
         </div>
-        <p data-no-contact hidden>Walk in any time during opening hours. We are on Hunter Road, Warangal.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span data-year></span> <span data-name></span> · <span data-address></span></p>
+      <p class="footer-brand"><span aria-hidden="true">🐓</span> <span data-site="name"></span></p>
+      <p data-site="address"></p>
+      <p>© <span data-year></span></p>
     </div>
   </footer>
 
+  <!-- Phone-only quick actions -->
+  <nav class="quick-bar" aria-label="Quick actions">
+    <a data-call hidden><span aria-hidden="true">📞</span><span data-i18n="barCall">Call</span></a>
+    <a data-whatsapp hidden target="_blank" rel="noopener"><span aria-hidden="true">💬</span><span data-i18n="barWhatsapp">WhatsApp</span></a>
+    <a href="#order" class="quick-order"><span aria-hidden="true">🛒</span><span data-i18n="barOrder">Order</span></a>
+  </nav>
+
   <script src="js/site-config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
