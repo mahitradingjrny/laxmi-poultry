@@ -20,7 +20,7 @@ window.SITE = {
   // TODO: fill these in. While they are empty, the Call / WhatsApp buttons stay hidden.
   phone: "",        // e.g. "+91 98765 43210"
   whatsapp: "",     // digits only with country code, e.g. "919876543210"
-  email: "",
+  email: "laxmipoultryhntrrd@gmail.com",
 
   // TODO: confirm real opening hours.
   hours: [
