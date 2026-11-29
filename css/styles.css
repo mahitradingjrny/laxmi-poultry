@@ -82,6 +82,15 @@ a { color: var(--green); }
 .card { background: var(--white); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 .card-icon { font-size: 2rem; margin-bottom: 8px; }
 .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.card p { margin: 0; color: var(--muted); }
+
+/* Photos */
+.hero { background-size: cover; background-position: center; }
+#photos { padding-top: 0; }
+.photo-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.photo { margin: 0; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo figcaption { padding: 10px 14px; color: var(--muted); font-size: 0.92rem; }
 
 /* Strengths */
 .strengths { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 24px; }

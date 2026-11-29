@@ -38,13 +38,39 @@
     var card = el("article", "card");
     card.appendChild(el("div", "card-icon", cat.icon));
     card.appendChild(el("h3", null, cat.name));
-    var list = el("ul");
-    cat.items.forEach(function (item) {
-      list.appendChild(el("li", null, item));
-    });
-    card.appendChild(list);
+    if (cat.text) card.appendChild(el("p", null, cat.text));
+    if (cat.items && cat.items.length) {
+      var list = el("ul");
+      cat.items.forEach(function (item) {
+        list.appendChild(el("li", null, item));
+      });
+      card.appendChild(list);
+    }
     grid.appendChild(card);
   });
+  setText("[data-catalogue-note]", S.catalogueNote || "");
+
+  // Photos: shown only when site-config.js lists some.
+  var photos = S.photos || [];
+  if (photos.length) {
+    var gallery = document.getElementById("photo-grid");
+    photos.forEach(function (p) {
+      var figure = el("figure", "photo");
+      var img = el("img");
+      img.src = "images/" + encodeURIComponent(p.file);
+      img.alt = p.caption || S.name;
+      img.loading = "lazy";
+      figure.appendChild(img);
+      if (p.caption) figure.appendChild(el("figcaption", null, p.caption));
+      gallery.appendChild(figure);
+    });
+    document.querySelectorAll("[data-photos]").forEach(function (n) {
+      n.hidden = false;
+    });
+    document.querySelector(".hero").style.backgroundImage =
+      "linear-gradient(135deg, rgba(20, 63, 42, 0.92), rgba(31, 95, 63, 0.78)), url('images/" +
+      encodeURIComponent(photos[0].file) + "')";
+  }
 
   // Why us
   var strengths = document.getElementById("strengths");

@@ -3,10 +3,10 @@
 window.SITE = {
   name: "Laxmi Poultry and Veterinary Products",
   shortName: "Laxmi Poultry & Vet",
-  tagline: "Feed, medicines and farm supplies for healthy birds and animals",
+  tagline: "Poultry and veterinary supplies on Hunter Road, Warangal",
   intro:
-    "Your neighbourhood poultry and veterinary store on Hunter Road, Warangal. " +
-    "We supply farmers, hatcheries and pet owners with quality products and honest advice.",
+    "Your neighbourhood poultry and veterinary store. " +
+    "Visit us or call to ask about the products you need.",
 
   address: {
     line1: "Hunter Road",
@@ -28,54 +28,35 @@ window.SITE = {
     { days: "Sunday", time: "Closed" },
   ],
 
-  // TODO: sample catalogue. Replace with what the shop actually stocks.
+  // Broad categories only, until the shop's real product list is available.
+  // Each category takes either `text` (a sentence) or `items` (a list of product names).
+  // Example once the list arrives:
+  //   { icon: "🌾", name: "Poultry Feed", items: ["Chick starter", "Layer feed"] }
   categories: [
     {
-      icon: "🌾",
-      name: "Poultry Feed",
-      items: ["Chick starter", "Grower feed", "Broiler finisher", "Layer feed"],
+      icon: "🐔",
+      name: "Poultry Products",
+      text: "Supplies for poultry farms and backyard flocks.",
     },
     {
-      icon: "💊",
-      name: "Poultry Medicines",
-      items: ["Antibiotics", "Anticoccidials", "Dewormers", "Respiratory care"],
-    },
-    {
-      icon: "🧪",
-      name: "Feed Supplements",
-      items: ["Vitamins & minerals", "Liver tonics", "Calcium", "Electrolytes"],
-    },
-    {
-      icon: "💉",
-      name: "Vaccines",
-      items: ["Broiler vaccines", "Layer vaccines", "Cold-chain stored"],
-    },
-    {
-      icon: "🐄",
-      name: "Cattle & Livestock Care",
-      items: ["Mineral mixtures", "Dewormers", "Udder care", "Tonics"],
-    },
-    {
-      icon: "🐕",
-      name: "Pet Care",
-      items: ["Pet food", "Tick & flea care", "Shampoos", "Supplements"],
-    },
-    {
-      icon: "🪣",
-      name: "Farm Equipment",
-      items: ["Feeders", "Drinkers", "Brooders", "Sprayers"],
-    },
-    {
-      icon: "🧴",
-      name: "Disinfectants & Biosecurity",
-      items: ["Shed disinfectants", "Water sanitisers", "Foot-dip solutions"],
+      icon: "🩺",
+      name: "Veterinary Products",
+      text: "Animal health products for birds and livestock.",
     },
   ],
+  catalogueNote: "Our full product list is coming soon. Call us to check what is in stock.",
+
+  // Shop photos. Save image files in website/images/ and list them here.
+  // The Photos section and its menu link stay hidden while this list is empty.
+  // The first photo is also used as the background at the top of the page.
+  // Example:
+  //   { file: "shop-front.jpg", caption: "Our shop on Hunter Road" },
+  photos: [],
 
   strengths: [
-    { title: "Genuine products", text: "Sourced from authorised distributors and stored correctly." },
-    { title: "Practical advice", text: "Guidance on feeding, dosage and flock health from people who know poultry." },
-    { title: "Fair prices", text: "Retail and bulk rates for farms of every size." },
-    { title: "Close to you", text: "Easy to reach on Hunter Road, in the heart of Warangal." },
+    { title: "One shop for both", text: "Poultry and veterinary products under one roof." },
+    { title: "Open six days a week", text: "Monday to Saturday, 9:00 am to 8:00 pm." },
+    { title: "Easy to reach", text: "On Hunter Road, Warangal." },
+    { title: "Just a call away", text: "Phone ahead to check availability before you travel." },
   ],
 };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laxmi Poultry and Veterinary Products | Hunter Road, Warangal</title>
-  <meta name="description" content="Laxmi Poultry and Veterinary Products, Hunter Road, Warangal, Telangana. Poultry feed, medicines, vaccines, supplements and farm supplies.">
+  <meta name="description" content="Laxmi Poultry and Veterinary Products, Hunter Road, Warangal, Telangana. Poultry and veterinary supplies. Open Monday to Saturday, 9 am to 8 pm.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐔</text></svg>">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -20,7 +20,8 @@
       <button id="nav-toggle" class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
       <nav id="nav" class="nav" aria-label="Main">
         <a href="#products">Products</a>
-        <a href="#why">Why us</a>
+        <a href="#photos" data-photos hidden>Photos</a>
+        <a href="#why">Good to know</a>
         <a href="#visit">Visit</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -44,16 +45,22 @@
 
     <section id="products" class="section">
       <div class="wrap">
-        <h2>What we stock</h2>
-        <p class="section-lead">Everything a poultry farm, dairy or pet owner needs, under one roof.</p>
+        <h2>What we offer</h2>
+        <p class="section-lead" data-catalogue-note></p>
         <div id="product-grid" class="grid"></div>
-        <p class="note">Medicines and vaccines should be used as advised by a qualified veterinarian.</p>
+      </div>
+    </section>
+
+    <section id="photos" class="section" data-photos hidden>
+      <div class="wrap">
+        <h2>Photos</h2>
+        <div id="photo-grid" class="photo-grid"></div>
       </div>
     </section>
 
     <section id="why" class="section section-tint">
       <div class="wrap">
-        <h2>Why farmers choose us</h2>
+        <h2>Good to know</h2>
         <div id="strengths" class="strengths"></div>
       </div>
     </section>
@@ -79,7 +86,7 @@
     <section id="contact" class="section section-dark">
       <div class="wrap">
         <h2>Get in touch</h2>
-        <p class="section-lead">Ask about availability, bulk rates or the right product for your flock.</p>
+        <p class="section-lead">Call or email us to ask about products and availability.</p>
         <div class="actions">
           <a class="btn btn-light" data-call hidden>📞 <span data-label>Call</span></a>
           <a class="btn btn-whatsapp" data-whatsapp hidden target="_blank" rel="noopener">WhatsApp us</a>
