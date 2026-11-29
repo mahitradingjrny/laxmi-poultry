@@ -17,7 +17,8 @@ window.SITE = {
   // Text Google Maps searches for. Replace with the shop's exact map listing once it has one.
   mapQuery: "Hunter Road, Warangal, Telangana, India",
 
-  // TODO: add the WhatsApp number. While it is empty, the WhatsApp button stays hidden.
+  // WhatsApp uses the same number as `phone`, but is deliberately left off until the
+  // shop details are finalised. To turn the button on, set whatsapp to "919391021908".
   phone: "+91 93910 21908",
   whatsapp: "",     // digits only with country code, e.g. "919876543210"
   email: "laxmipoultryhntrrd@gmail.com",
